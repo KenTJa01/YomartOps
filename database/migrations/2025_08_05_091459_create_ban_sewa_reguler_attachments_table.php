@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('ban_sewa_reguler_attachments', function (Blueprint $table) {
+
+            $table->bigIncrements('id');
+            $table->bigInteger('id_ban_sewa_reguler')->nullable();
+            $table->foreign('id_ban_sewa_reguler')->references('id')->on('ban_sewa_regulers');
+            $table->string('filename');
+            $table->string('path');
+
+            $table->timestamps();
+            $table->bigInteger('created_by');
+            $table->bigInteger('updated_by');
+
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('ban_sewa_reguler_attachments');
+    }
+};
